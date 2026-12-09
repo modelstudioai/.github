@@ -8,7 +8,6 @@
   <a href="https://bailian.console.aliyun.com/cli?source_channel=cli_github&"><img src="https://img.shields.io/badge/ModelStudio-blue?logo=alibabacloud" alt="ModelStudio"></a>
   <a href="https://www.npmjs.com/package/bailian-cli"><img src="https://img.shields.io/npm/v/bailian-cli.svg?logo=npm" alt="npm"></a>
   <a href="https://github.com/modelstudioai/skills"><img src="https://img.shields.io/github/stars/modelstudioai/skills?style=social" alt="Stars"></a>
-  <a href="https://github.com/modelstudioai/.github/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="License"></a>
 </p>
 
 <p align="center">
@@ -40,6 +39,7 @@ Install the CLI — pick whichever fits your environment:
 ```bash
 # npm (Node.js 18.17+)
 npm install -g bailian-cli
+bl skill init
 
 # macOS / Linux — no Node.js required
 curl -fsSL https://bailian.aliyun.com/cli/install.sh | bash
@@ -54,34 +54,34 @@ Then authenticate — get your key at [bailian.console.aliyun.com/…/api-key](h
 bl auth login --api-key YOUR_API_KEY
 ```
 
-The CLI auto-registers as a skill in **Claude Code**, **Qwen Code**, **Cursor**, **Cline**, **Windsurf**, and any MCP-compatible client. No extra config needed.
+`bl skill init` installs skills for supported clients it detects on your machine. The binary installers above run this step by default. A client that supports MCP does not necessarily support Agent Skills.
 
 ```
 > Generate a tech-style product showcase image with a clean white background
 > Turn this poster into a 5s image-to-video clip with HappyHorse 1.1
 > Parse this contract and highlight the payment and termination terms
-> Transcribe this meeting recording and translate it into English in real time
+> Transcribe this meeting recording
 ```
 
 ## Repositories
 
 | Repository | Description |
 |:-----------|:------------|
-| **[cli](https://github.com/modelstudioai/cli)** | The official Model Studio CLI (`bl`) for AI Agent frameworks. Auto-registers as a skill in Claude Code, Qwen Code, Cursor, Cline, Windsurf, and any MCP-compatible client. |
+| **[cli](https://github.com/modelstudioai/cli)** | The official Model Studio CLI (`bl`) for calling models and tools from the command line or a supported agent client. |
 | **[OpenAgentPack](https://github.com/modelstudioai/OpenAgentPack)** | The open-source IaC control plane for managed AI agents. Manage, review, and migrate agent assets with Git and YAML; preview changes through `validate → plan → apply`, and target multiple managed-agent platforms from one core declaration to reduce platform lock-in. |
-| **[skills](https://github.com/modelstudioai/skills)** | The official Agent Skills collection — 26 curated community skills across 6 scenarios (skill management, code, design, docs, video, testing), plus first-party skills bundled from [`modelstudioai/cli`](https://github.com/modelstudioai/cli) and this repo. Works with Claude Code, Qwen Code, and any MCP client. |
+| **[skills](https://github.com/modelstudioai/skills)** | An index of 26 curated community entries across 6 categories: skill management, code, design, docs, video, and testing. The `skills` repository also provides first-party extensions; the core `bailian-cli` skill lives in [`modelstudioai/cli`](https://github.com/modelstudioai/cli). Use a client that supports Agent Skills, or a compatible MCP bridge. |
 | **[openwork](https://github.com/modelstudioai/openwork)** | Local-first desktop Agent for end-to-end AI workflows — open-source companion app to Model Studio. |
-| **[awesome-happyhorse-prompts](https://github.com/modelstudioai/awesome-happyhorse-prompts)** | Prompts, storyboards, and verified creative workflows for the HappyHorse 1.0 / 1.1 video generation models. |
+| **[OpenAgentKit](https://github.com/modelstudioai/OpenAgentKit)** | An application development and delivery kit for Alibaba Cloud Model Studio Managed Agents. Self-host the user interface and admin console, or embed reusable chat components in an existing product. |
 | **[livetranslatedemo](https://github.com/modelstudioai/livetranslatedemo)** | Real-time multilingual translation demo powered by ModelStudio streaming APIs. |
-| **[modelstudioai.github.io](https://github.com/modelstudioai/modelstudioai.github.io)** | Source of the official site [modelstudioai.github.io](https://modelstudioai.github.io) — community Showcase, guides, playbook, FAQ, and video tutorials. |
+| **[modelstudioai.github.io](https://github.com/modelstudioai/modelstudioai.github.io)** | Source of the official site [modelstudioai.github.io](https://modelstudioai.github.io) — community Showcase, getting-started guides, role-based playbook, and FAQ. |
 
-> See all repositories → [github.com/orgs/modelstudioai/repositories](https://github.com/orgs/modelstudioai/repositories)
+> See all repositories → [github.com/orgs/modelstudioai/repositories](https://github.com/orgs/modelstudioai/repositories). See each repository for its license; community skills retain their upstream licenses.
 
 ## Docs & Community
 
-- **Docs / Playbook / Guides** → [modelstudioai.github.io](https://modelstudioai.github.io) — guides, capability playbook, FAQ, and video tutorials.
-- **Community Showcase** → [modelstudioai.github.io/showcase/](https://modelstudioai.github.io/showcase/) — real-world cases built by community developers with the CLI + Skills, ranging from cinematic short films to multimodal Agent workflows.
-- **Join the Bailian Open-Source Developer Program** → [bailian.console.aliyun.com/opensource](http://bailian.console.aliyun.com/opensource) — get a certified badge, community perks, and priority collaboration opportunities.
+- **Docs / Playbook / Guides** → [modelstudioai.github.io](https://modelstudioai.github.io) — getting-started guides, a role-based playbook, and FAQ.
+- **Community Showcase** → [modelstudioai.github.io/showcase/](https://modelstudioai.github.io/showcase/) — projects built by community developers using Model Studio models, APIs, or open-source tools, from short films to multimodal agent workflows.
+- **Join the Bailian Open-Source Developer Program** → [bailian.console.aliyun.com/opensource](https://bailian.console.aliyun.com/opensource) — eligibility and benefits depend on your certification tier and the rules for each activity.
 
 ## Capabilities
 
@@ -91,7 +91,7 @@ The CLI auto-registers as a skill in **Claude Code**, **Qwen Code**, **Cursor**,
 | Image Editing | "Design product mockups from this IP character" | Product design |
 | Video Generation | "Turn this image into a 5s product demo with HappyHorse 1.1" | Short-form video, ads |
 | Speech (TTS / ASR) | "Read this article in a natural voice" / "Transcribe this meeting recording" | Podcasts, accessibility, meeting notes |
-| Live Translation | "Translate this English speech into Chinese in real time" | Cross-border streaming, conferences, education |
+| Live Translation | Use the [live translation demo](https://github.com/modelstudioai/livetranslatedemo) to translate speech from your microphone in real time. | Cross-border streaming, conferences, education |
 | Document Parsing | "Extract payment terms from this contract" | Contract review |
 | Code Generation | "Write a Python script to batch-process Excel" | Automation |
 | Data Analysis | "Analyze this sales data and identify growth drivers" | Business analytics |
@@ -110,6 +110,7 @@ Model Studio AI 是[阿里云百炼](https://bailian.console.aliyun.com/cli?sour
 ```bash
 # npm 安装（需要 Node.js 18.17+）
 npm install -g bailian-cli
+bl skill init
 
 # macOS / Linux 一键脚本（无需 Node.js）
 curl -fsSL https://bailian.aliyun.com/cli/install.sh | bash
@@ -124,28 +125,28 @@ irm https://bailian.aliyun.com/cli/install.ps1 | iex
 bl auth login --api-key YOUR_API_KEY
 ```
 
-安装后自动向 Claude Code / Qwen Code / Cursor / Cline / Windsurf 等 MCP 兼容客户端注册 Skill，无需手动配置。
+`bl skill init` 会为本机检测到的受支持客户端安装 Skills。上述二进制安装脚本默认执行这一步。客户端支持 MCP，并不代表它能直接加载 Agent Skills。
 
 ```
 > 生成一张科技风的产品展示图，纯白背景
 > 用 HappyHorse 1.1 把这张海报变成 5 秒图生视频
 > 解析这份合同，标出付款条款和终止条款
-> 把这段会议录音转成文字，并实时翻译成英文
+> 把这段会议录音转成文字
 ```
 
 ### 核心项目
 
 | 仓库 | 简介 |
 |:-----|:-----|
-| **[cli](https://github.com/modelstudioai/cli)** | 阿里云百炼官方 CLI（`bl`），为 AI Agent 框架而生。安装后自动向 Claude Code / Qwen Code / Cursor / Cline / Windsurf 等 MCP 兼容客户端注册 Skill。 |
+| **[cli](https://github.com/modelstudioai/cli)** | 阿里云百炼官方命令行工具（`bl`），可从终端或受支持的 Agent 客户端调用模型和工具。 |
 | **[OpenAgentPack](https://github.com/modelstudioai/OpenAgentPack)** | 面向托管 AI Agent 的开源 IaC 控制平面。用 Git 和 YAML 管理、审查并迁移 Agent 资产，通过 `validate → plan → apply` 预览和执行变更，以一份核心声明对接多个托管 Agent 平台，降低平台绑定。 |
-| **[skills](https://github.com/modelstudioai/skills)** | 官方 Agent Skills 集合——26 个社区精选 Skills 覆盖 Skill 管理、代码开发、设计创意、文档、视频、测试 6 大场景，另含由 [`modelstudioai/cli`](https://github.com/modelstudioai/cli) 和本仓库提供的一方 Skills。支持 Claude Code、Qwen Code 和任意 MCP 客户端。 |
+| **[skills](https://github.com/modelstudioai/skills)** | 收录 26 个社区精选条目，覆盖技能管理、代码开发、设计创意、文档、视频、测试 6 类场景。`skills` 仓库另提供官方扩展；核心 `bailian-cli` Skill 由 [`modelstudioai/cli`](https://github.com/modelstudioai/cli) 提供。可在支持 Agent Skills 的客户端中使用，也可通过兼容的 MCP 桥接工具接入。 |
 | **[openwork](https://github.com/modelstudioai/openwork)** | 本地优先的桌面 Agent，端到端跑通 AI 工作流的开源桌面应用。 |
-| **[awesome-happyhorse-prompts](https://github.com/modelstudioai/awesome-happyhorse-prompts)** | 精选 HappyHorse 1.0 / 1.1 视频生成模型的 prompt、故事板与创意工作流。 |
+| **[OpenAgentKit](https://github.com/modelstudioai/OpenAgentKit)** | 面向阿里云百炼 Managed Agent 的应用开发与交付套件。可自托管体验页和管理端，也可将对话组件嵌入已有产品。 |
 | **[livetranslatedemo](https://github.com/modelstudioai/livetranslatedemo)** | 基于阿里云百炼流式 API 的实时多语言翻译 Demo。 |
-| **[modelstudioai.github.io](https://github.com/modelstudioai/modelstudioai.github.io)** | 官网 [modelstudioai.github.io](https://modelstudioai.github.io) 源码——社区案例 Showcase、上手教程、Playbook、FAQ 与视频教程。 |
+| **[modelstudioai.github.io](https://github.com/modelstudioai/modelstudioai.github.io)** | 官网 [modelstudioai.github.io](https://modelstudioai.github.io) 源码——社区案例 Showcase、上手教程、岗位能力样板和 FAQ。 |
 
-> 查看全部仓库 → [github.com/orgs/modelstudioai/repositories](https://github.com/orgs/modelstudioai/repositories)
+> 查看全部仓库 → [github.com/orgs/modelstudioai/repositories](https://github.com/orgs/modelstudioai/repositories)。各项目的许可协议请见对应仓库；社区 Skills 沿用各自的上游许可。
 
 
 ### 能力矩阵
@@ -156,7 +157,7 @@ bl auth login --api-key YOUR_API_KEY
 | 图像编辑 | 「基于这个 IP 形象设计产品样机」 | 产品设计 |
 | 视频生成 | 「用 HappyHorse 1.1 把这张图做成 5 秒产品短片」 | 短视频、广告 |
 | 语音（TTS / ASR）| 「用自然语气把这篇文章读出来」/「把这段会议录音转成文字」 | 播客、无障碍、会议纪要 |
-| 实时翻译 | 「把这段英文演讲实时翻译成中文」 | 跨境直播、会议、教学 |
+| 实时翻译 | 使用[实时翻译 Demo](https://github.com/modelstudioai/livetranslatedemo)，实时翻译麦克风采集的语音。 | 跨境直播、会议、教学 |
 | 文档解析 | 「解析这份合同，标出付款条款和终止条款」 | 合同审阅 |
 | 代码生成 | 「写一个批量处理 Excel 的 Python 脚本」 | 自动化 |
 | 数据分析 | 「分析这份销售数据，指出增长驱动因素」 | 商业分析 |
@@ -164,9 +165,9 @@ bl auth login --api-key YOUR_API_KEY
 
 ### 文档与社区
 
-- **文档 / Playbook / 教程** → [modelstudioai.github.io](https://modelstudioai.github.io)——上手教程、能力 Playbook、FAQ 与视频教程。
-- **社区案例 Showcase** → [modelstudioai.github.io/showcase/](https://modelstudioai.github.io/showcase/)——社区开发者用 CLI + Skills 做出来的真实案例，涵盖影视短片、多模态 Agent 工作流等。
-- **加入百炼开源开发者计划** → [bailian.console.aliyun.com/opensource](http://bailian.console.aliyun.com/opensource)——开通认证开发者权益、社区礼品与优先合作机会。
+- **文档 / Playbook / 教程** → [modelstudioai.github.io](https://modelstudioai.github.io)——上手教程、岗位能力样板和 FAQ。
+- **社区案例 Showcase** → [modelstudioai.github.io/showcase/](https://modelstudioai.github.io/showcase/)——社区开发者使用阿里云百炼模型、API 或开源工具完成的实践，涵盖影视短片、多模态 Agent 工作流等。
+- **加入阿里云百炼开源开发者计划** → [bailian.console.aliyun.com/opensource](https://bailian.console.aliyun.com/opensource)——参与资格和权益以认证等级及各活动规则为准。
 
 
 ### 生态合作
